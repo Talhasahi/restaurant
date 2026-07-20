@@ -1,30 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { useStore } from "@/context/StoreContext";
 
 export default function MenuModal() {
-  const { activeItem, closeItem, addToCart } = useStore();
-  const [qty, setQty] = useState(1);
-  const [added, setAdded] = useState(false);
-
-  // reset quantity/added state whenever a new item opens
-  useEffect(() => {
-    setQty(1);
-    setAdded(false);
-  }, [activeItem]);
+  const { activeItem, closeItem } = useStore();
 
   const item = activeItem;
   const full = item ? Math.round(item.rating) : 0;
-
-  const handleAdd = () => {
-    if (!item) return;
-    addToCart(qty);
-    setAdded(true);
-    setTimeout(() => {
-      closeItem();
-    }, 1000);
-  };
 
   return (
     <div
@@ -76,16 +58,6 @@ export default function MenuModal() {
                 <div className="mpml">Rating</div>
               </div>
             </div>
-            <div className="mpqty">
-              <button className="mpqbtn" onClick={() => setQty((q) => Math.max(1, q - 1))}>
-                -
-              </button>
-              <span className="mpqnum">{qty}</span>
-              <button className="mpqbtn" onClick={() => setQty((q) => q + 1)}>
-                +
-              </button>
-              <span className="mpqlabel">portion</span>
-            </div>
             <div className="mptags">
               {item.tags.map((t) => (
                 <span className="mptag" key={t}>
@@ -93,17 +65,6 @@ export default function MenuModal() {
                 </span>
               ))}
             </div>
-            <button className={`mpaddcart${added ? " added" : ""}`} onClick={handleAdd}>
-              {added ? (
-                <>
-                  <i className="fas fa-check" /> Added to Cart!
-                </>
-              ) : (
-                <>
-                  <i className="fas fa-shopping-cart" /> Add to Cart
-                </>
-              )}
-            </button>
           </div>
         </div>
       )}

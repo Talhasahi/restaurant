@@ -34,10 +34,6 @@ interface StoreValue {
   // video lightbox (youtube id or null)
   videoId: string | null;
   setVideoId: (id: string | null) => void;
-
-  // cart
-  cartCount: number;
-  addToCart: (qty: number) => void;
 }
 
 const StoreContext = createContext<StoreValue | null>(null);
@@ -55,7 +51,6 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [galleryIndex, setGalleryIndex] = useState<number>(-1);
   const [searchOpen, setSearchOpenState] = useState(false);
   const [videoId, setVideoId] = useState<string | null>(null);
-  const [cartCount, setCartCount] = useState(0);
 
   const lockBody = useCallback((lock: boolean) => {
     document.body.style.overflow = lock ? "hidden" : "";
@@ -98,10 +93,6 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     [lockBody]
   );
 
-  const addToCart = useCallback((qty: number) => {
-    setCartCount((c) => c + qty);
-  }, []);
-
   const value = useMemo<StoreValue>(
     () => ({
       filter,
@@ -118,8 +109,6 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       setSearchOpen,
       videoId,
       setVideoId,
-      cartCount,
-      addToCart,
     }),
     [
       filter,
@@ -133,8 +122,6 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       searchOpen,
       setSearchOpen,
       videoId,
-      cartCount,
-      addToCart,
     ]
   );
 
