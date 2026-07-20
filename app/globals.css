@@ -29,11 +29,10 @@
 }
 
 /* ===================== BASE ===================== */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+/* NOTE: Tailwind v4 Preflight already applies `margin:0; padding:0; box-sizing:border-box`
+   to all elements in the base layer, so Tailwind spacing utilities (mx-auto, mb-12, ...)
+   work as expected. We must NOT re-declare an unlayered `* { margin:0; padding:0 }` here —
+   an unlayered rule outranks layered utilities and would break every margin/padding class. */
 html {
   scroll-behavior: smooth;
 }
