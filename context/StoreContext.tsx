@@ -9,8 +9,14 @@ import {
   type ReactNode,
 } from "react";
 import type { FilterKey, MenuItem } from "@/lib/data";
+import type { Locale } from "@/lib/i18n/config";
+import type { Dictionary } from "@/lib/i18n/dictionaries/en";
 
 interface StoreValue {
+  // active locale + translated strings for every client component
+  lang: Locale;
+  dict: Dictionary;
+
   // menu filter (shared between Category, Menu filter buttons and Search overlay)
   filter: FilterKey;
   setFilter: (f: FilterKey) => void;
@@ -45,7 +51,15 @@ function smoothScrollTo(id: string, offset = 80) {
   window.scrollTo({ top, behavior: "smooth" });
 }
 
-export function StoreProvider({ children }: { children: ReactNode }) {
+export function StoreProvider({
+  children,
+  lang,
+  dict,
+}: {
+  children: ReactNode;
+  lang: Locale;
+  dict: Dictionary;
+}) {
   const [filter, setFilter] = useState<FilterKey>("all");
   const [activeItem, setActiveItem] = useState<MenuItem | null>(null);
   const [galleryIndex, setGalleryIndex] = useState<number>(-1);
@@ -95,6 +109,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<StoreValue>(
     () => ({
+      lang,
+      dict,
       filter,
       setFilter,
       filterAndScroll,
@@ -111,6 +127,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       setVideoId,
     }),
     [
+      lang,
+      dict,
       filter,
       filterAndScroll,
       activeItem,

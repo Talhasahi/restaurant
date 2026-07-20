@@ -2,17 +2,17 @@
 
 import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { NAV_LINKS } from "@/lib/data";
 import { scrollToId } from "@/lib/scroll";
 import { useStore } from "@/context/StoreContext";
+import LanguageSwitcher from "./LanguageSwitcher";
 
 const SECTION_IDS = ["hero", "about", "menu", "chefs", "reservation", "testimonials", "contact-section"];
 
 export default function Navbar() {
-  const { setSearchOpen, filterAndScroll } = useStore();
+  const { setSearchOpen, filterAndScroll, dict, lang } = useStore();
   const pathname = usePathname();
   const router = useRouter();
-  const onHome = pathname === "/";
+  const onHome = pathname === `/${lang}`;
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("hero");
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -40,9 +40,9 @@ export default function Navbar() {
   const handleNav = (e: React.MouseEvent, href: string) => {
     e.preventDefault();
     setMobileOpen(false);
-    // Off the homepage the section ids don't exist, so route home to the hash.
+    // Off the homepage the section ids don't exist, so route to the localized home + hash.
     if (!onHome) {
-      router.push(`/${href}`);
+      router.push(`/${lang}${href}`);
       return;
     }
     setTimeout(() => scrollToId(href), 50);
@@ -80,7 +80,7 @@ export default function Navbar() {
 
         <div className={`nav-collapse${mobileOpen ? " open" : ""} lg:flex lg:items-center lg:flex-1 lg:justify-between`}>
           <ul className="nav-menu mx-auto">
-            {NAV_LINKS.map((link) => (
+            {dict.nav.links.map((link) => (
               <li key={link.href}>
                 <a
                   className={`nav-link${active === link.href.slice(1) ? " active" : ""}`}
@@ -93,7 +93,8 @@ export default function Navbar() {
             ))}
           </ul>
           <div className="nav-actions flex items-center gap-1">
-            <button id="navSearchBtn" title="Search" onClick={() => setSearchOpen(true)}>
+            <LanguageSwitcher />
+            <button id="navSearchBtn" title={dict.common.search} onClick={() => setSearchOpen(true)}>
               <i className="fas fa-search" />
             </button>
             <a
@@ -103,14 +104,14 @@ export default function Navbar() {
                 e.preventDefault();
                 setMobileOpen(false);
                 if (!onHome) {
-                  router.push("/#menu");
+                  router.push(`/${lang}#menu`);
                   return;
                 }
                 filterAndScroll("all");
               }}
             >
               <i className="fas fa-shopping-bag mr-1" />
-              Order Now
+              {dict.nav.orderNow}
             </a>
           </div>
         </div>

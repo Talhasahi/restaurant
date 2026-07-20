@@ -5,13 +5,15 @@ import { Autoplay, Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
 import SectionHeader from "./SectionHeader";
-import { TESTIMONIALS } from "@/lib/data";
+import { useStore } from "@/context/StoreContext";
 
 export default function Testimonials() {
+  const { dict } = useStore();
+  const t = dict.testimonials;
   return (
     <section id="testimonials">
       <div className="container">
-        <SectionHeader label="What People Say" title={<>Our Customers <span>Feedback</span></>} />
+        <SectionHeader label={t.label} title={<>{t.titleLead} <span>{t.titleHl}</span></>} />
         <div data-aos="fade-up">
           <Swiper
             className="tesSwiper"
@@ -26,8 +28,8 @@ export default function Testimonials() {
               1024: { slidesPerView: 3 },
             }}
           >
-            {TESTIMONIALS.map((t) => (
-              <SwiperSlide key={t.name}>
+            {t.items.map((item) => (
+              <SwiperSlide key={item.name}>
                 <div className="tescard">
                   <div className="tesq">&ldquo;</div>
                   <div className="tess">
@@ -35,13 +37,13 @@ export default function Testimonials() {
                       <i className="fas fa-star" key={i} />
                     ))}
                   </div>
-                  <p className="testxt">{t.text}</p>
+                  <p className="testxt">{item.text}</p>
                   <div className="tesauth">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={t.img} alt={t.name} />
+                    <img src={item.img} alt={item.name} />
                     <div>
-                      <div className="tesnm">{t.name}</div>
-                      <div className="tesrl">{t.role}</div>
+                      <div className="tesnm">{item.name}</div>
+                      <div className="tesrl">{item.role}</div>
                     </div>
                   </div>
                 </div>

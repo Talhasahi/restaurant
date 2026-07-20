@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import SectionHeader from "./SectionHeader";
-import { MENU_FILTERS, MENU_ITEMS, type MenuItem } from "@/lib/data";
+import { type MenuItem } from "@/lib/data";
 import { useStore } from "@/context/StoreContext";
 
-function MenuCard({ item }: { item: MenuItem }) {
+function MenuCard({ item, viewDetails }: { item: MenuItem; viewDetails: string }) {
   const { openItem } = useStore();
   const [liked, setLiked] = useState(false);
 
@@ -50,7 +50,7 @@ function MenuCard({ item }: { item: MenuItem }) {
           </div>
           <button
             className="madd"
-            title="View Details"
+            title={viewDetails}
             onClick={(e) => {
               e.stopPropagation();
               openItem(item);
@@ -65,16 +65,17 @@ function MenuCard({ item }: { item: MenuItem }) {
 }
 
 export default function Menu() {
-  const { filter, setFilter } = useStore();
-  const visible = MENU_ITEMS.filter((m) => filter === "all" || m.category === filter);
+  const { filter, setFilter, dict } = useStore();
+  const t = dict.menu;
+  const visible = t.items.filter((m) => filter === "all" || m.category === filter);
 
   return (
     <section id="menu">
       <div className="container">
-        <SectionHeader label="What's Cooking" title={<>Our Delicious <span>Menu</span></>} />
+        <SectionHeader label={t.label} title={<>{t.titleLead} <span>{t.titleHl}</span></>} />
 
         <div className="text-center mb-6" data-aos="fade-up">
-          {MENU_FILTERS.map((f) => (
+          {t.filters.map((f) => (
             <button
               key={f.key}
               className={`filtbtn${filter === f.key ? " active" : ""}`}
@@ -88,7 +89,7 @@ export default function Menu() {
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {visible.map((item) => (
             <div key={item.id} data-aos="fade-up">
-              <MenuCard item={item} />
+              <MenuCard item={item} viewDetails={t.viewDetails} />
             </div>
           ))}
         </div>
@@ -96,7 +97,7 @@ export default function Menu() {
         <div className="text-center mt-12">
           <a href="#menu" className="btn-red" onClick={(e) => e.preventDefault()}>
             <i className="fas fa-th-large" />
-            View Full Menu
+            {t.viewFull}
           </a>
         </div>
       </div>

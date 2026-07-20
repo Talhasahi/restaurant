@@ -1,15 +1,15 @@
 "use client";
 
-import { GALLERY_ITEMS } from "@/lib/data";
 import { useStore } from "@/context/StoreContext";
 
 export default function GalleryModal() {
-  const { galleryIndex, closeGallery, setGalleryIndex } = useStore();
+  const { galleryIndex, closeGallery, setGalleryIndex, dict } = useStore();
+  const items = dict.gallery.items;
   const open = galleryIndex >= 0;
-  const g = open ? GALLERY_ITEMS[galleryIndex] : null;
+  const g = open ? items[galleryIndex] : null;
 
-  const prev = () => setGalleryIndex((galleryIndex - 1 + GALLERY_ITEMS.length) % GALLERY_ITEMS.length);
-  const next = () => setGalleryIndex((galleryIndex + 1) % GALLERY_ITEMS.length);
+  const prev = () => setGalleryIndex((galleryIndex - 1 + items.length) % items.length);
+  const next = () => setGalleryIndex((galleryIndex + 1) % items.length);
 
   return (
     <div
@@ -21,7 +21,7 @@ export default function GalleryModal() {
     >
       {g && (
         <div className="gpbox">
-          <button className="gpclose" aria-label="Close" onClick={closeGallery}>
+          <button className="gpclose" aria-label={dict.common.close} onClick={closeGallery}>
             <i className="fas fa-times" />
           </button>
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -33,10 +33,10 @@ export default function GalleryModal() {
           <div className="gpnav">
             <button onClick={prev}>
               <i className="fas fa-chevron-left mr-1" />
-              Prev
+              {dict.common.prev}
             </button>
             <button onClick={next}>
-              Next <i className="fas fa-chevron-right ml-1" />
+              {dict.common.next} <i className="fas fa-chevron-right ml-1" />
             </button>
           </div>
         </div>

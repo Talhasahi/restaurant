@@ -1,6 +1,6 @@
-import { CONTACT_INFO } from "@/lib/data";
+import type { Dictionary } from "@/lib/i18n/dictionaries/en";
 
-export default function Topbar() {
+export default function Topbar({ dict }: { dict: Dictionary }) {
   return (
     <div id="topbar">
       <div className="container">
@@ -8,21 +8,21 @@ export default function Topbar() {
           <div className="top-contact flex flex-wrap">
             <span>
               <i className="fas fa-phone-alt" />
-              {CONTACT_INFO.phone}
+              {dict.contact.phone}
             </span>
             <span>
               <i className="fas fa-envelope" />
-              {CONTACT_INFO.email}
+              {dict.contact.email}
             </span>
             <span>
               <i className="fas fa-map-marker-alt" />
-              {CONTACT_INFO.address}
+              {dict.contact.address}
             </span>
           </div>
           <div className="flex items-center gap-3">
             <span className="ttag">
               <i className="fas fa-fire mr-1" />
-              Free Delivery Today!
+              {dict.topbar.freeDelivery}
             </span>
             <div className="tsoc">
               <a href="#" aria-label="Facebook">

@@ -2,10 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { scrollToId } from "@/lib/scroll";
+import { useStore } from "@/context/StoreContext";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
 export default function Special() {
+  const { dict } = useStore();
+  const t = dict.special;
   const [time, setTime] = useState({ h: 8, m: 45, s: 30 });
 
   useEffect(() => {
@@ -40,31 +43,28 @@ export default function Special() {
           <div data-aos="fade-right">
             <div className="sptag">
               <i className="fas fa-bolt mr-1" />
-              Limited Time Offer
+              {t.tag}
             </div>
             <h2 className="sptitle">
-              Get 30% Off
+              {t.titleLine1}
               <br />
-              Our Signature
+              {t.titleLine2}
               <br />
-              <span>Burger</span> Meal
+              <span>{t.titleHl}</span> {t.titleLine3}
             </h2>
-            <p className="spdesc">
-              Don&apos;t miss our weekend special - grab our award-winning signature burger combo
-              with loaded fries and a premium shake at an unbeatable price.
-            </p>
+            <p className="spdesc">{t.desc}</p>
             <div className="cdwrap">
               <div className="cditem">
                 <span className="cdnum">{pad(time.h)}</span>
-                <span className="cdlbl">Hours</span>
+                <span className="cdlbl">{t.hours}</span>
               </div>
               <div className="cditem">
                 <span className="cdnum">{pad(time.m)}</span>
-                <span className="cdlbl">Minutes</span>
+                <span className="cdlbl">{t.minutes}</span>
               </div>
               <div className="cditem">
                 <span className="cdnum">{pad(time.s)}</span>
-                <span className="cdlbl">Seconds</span>
+                <span className="cdlbl">{t.seconds}</span>
               </div>
             </div>
             <a
@@ -76,7 +76,7 @@ export default function Special() {
               }}
             >
               <i className="fas fa-shopping-cart" />
-              Grab the Deal
+              {t.grabDeal}
             </a>
           </div>
           <div data-aos="fade-left">

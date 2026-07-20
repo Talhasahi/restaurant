@@ -1,22 +1,22 @@
 "use client";
 
 import SectionHeader from "./SectionHeader";
-import { CATEGORY_CARDS } from "@/lib/data";
 import { useStore } from "@/context/StoreContext";
 
 export default function Category() {
-  const { filter, filterAndScroll } = useStore();
+  const { filter, filterAndScroll, dict } = useStore();
+  const t = dict.category;
 
   return (
     <section id="category">
       <div className="container">
         <SectionHeader
-          label="What We Offer"
-          title={<>Browse by <span>Category</span></>}
-          desc="From sizzling burgers to exotic world cuisines - find your favourite in our menu"
+          label={t.label}
+          title={<>{t.titleLead} <span>{t.titleHl}</span></>}
+          desc={t.desc}
         />
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 justify-center">
-          {CATEGORY_CARDS.map((c, i) => (
+          {t.cards.map((c, i) => (
             <div key={c.filter} data-aos="zoom-in" data-aos-delay={i * 70}>
               <div
                 className={`catcard${filter === c.filter ? " active" : ""}`}

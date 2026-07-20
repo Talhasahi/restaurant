@@ -2,19 +2,16 @@
 
 import { useState } from "react";
 import SectionHeader from "./SectionHeader";
+import { useStore } from "@/context/StoreContext";
 
-const SUBJECTS = ["General Inquiry", "Catering & Events", "Feedback", "Partnership", "Media & Press"];
-
-const INFO = [
-  { icon: "fa-map-marker-alt", label: "Address", value: <>42 Flavor Street, Manhattan,<br />New York, NY 10001</> },
-  { icon: "fa-phone-alt", label: "Phone", value: "+1 (800) 123-4567" },
-  { icon: "fa-envelope", label: "Email", value: "hello@cafedelites.com" },
-  { icon: "fa-clock", label: "Working Hours", value: "Wed - Sun: 9 AM - 11 PM" },
-];
-
-const initial = { name: "", email: "", phone: "", subject: SUBJECTS[0], message: "" };
+const INFO_ICONS = ["fa-map-marker-alt", "fa-phone-alt", "fa-envelope", "fa-clock"];
 
 export default function Contact() {
+  const { dict } = useStore();
+  const t = dict.contactSection;
+
+  const initial = { name: "", email: "", phone: "", subject: t.subjects[0], message: "" };
+
   const [form, setForm] = useState(initial);
   const [loading, setLoading] = useState(false);
   const [ok, setOk] = useState(false);
@@ -44,18 +41,18 @@ export default function Contact() {
     <section id="contact-section">
       <div className="container">
         <SectionHeader
-          label="Get In Touch"
-          title={<>Contact <span>Us</span></>}
-          desc="Have a question, feedback, or want to plan a special event? We'd love to hear from you."
+          label={t.label}
+          title={<>{t.titleLead} <span>{t.titleHl}</span></>}
+          desc={t.desc}
         />
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div className="lg:col-span-4" data-aos="fade-right">
             <div className="ctdark">
-              <h4>Let&apos;s Talk</h4>
-              <p className="ctsub">We typically respond within 2 hours during business hours.</p>
-              {INFO.map((it) => (
+              <h4>{t.talk}</h4>
+              <p className="ctsub">{t.talkSub}</p>
+              {t.info.map((it, i) => (
                 <div className="ctitem" key={it.label}>
-                  <div className="cticon"><i className={`fas ${it.icon}`} /></div>
+                  <div className="cticon"><i className={`fas ${INFO_ICONS[i]}`} /></div>
                   <div className="ctinfo">
                     <strong>{it.label}</strong>
                     <span>{it.value}</span>
@@ -75,37 +72,37 @@ export default function Contact() {
             <div className="form-card">
               <form className="grid grid-cols-1 sm:grid-cols-2 gap-4" onSubmit={submit}>
                 <div>
-                  <label className="flbl">Your Name *</label>
-                  <input required type="text" className="fctrl" placeholder="John Doe"
+                  <label className="flbl">{t.yourName}</label>
+                  <input required type="text" className="fctrl" placeholder={t.phName}
                     value={form.name} onChange={(e) => set("name", e.target.value)} />
                 </div>
                 <div>
-                  <label className="flbl">Email Address *</label>
-                  <input required type="email" className="fctrl" placeholder="you@email.com"
+                  <label className="flbl">{t.email}</label>
+                  <input required type="email" className="fctrl" placeholder={t.phEmail}
                     value={form.email} onChange={(e) => set("email", e.target.value)} />
                 </div>
                 <div>
-                  <label className="flbl">Phone Number</label>
-                  <input type="tel" className="fctrl" placeholder="+1 (800) 000-0000"
+                  <label className="flbl">{t.phone}</label>
+                  <input type="tel" className="fctrl" placeholder={t.phPhone}
                     value={form.phone} onChange={(e) => set("phone", e.target.value)} />
                 </div>
                 <div>
-                  <label className="flbl">Subject *</label>
+                  <label className="flbl">{t.subject}</label>
                   <select className="fctrl" value={form.subject} onChange={(e) => set("subject", e.target.value)}>
-                    {SUBJECTS.map((s) => <option key={s}>{s}</option>)}
+                    {t.subjects.map((s) => <option key={s}>{s}</option>)}
                   </select>
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="flbl">Message *</label>
-                  <textarea required className="fctrl" rows={5} placeholder="Write your message here..."
+                  <label className="flbl">{t.message}</label>
+                  <textarea required className="fctrl" rows={5} placeholder={t.phMessage}
                     value={form.message} onChange={(e) => set("message", e.target.value)} />
                 </div>
                 <div className="sm:col-span-2">
                   <button type="submit" className="btn-red" disabled={loading}>
                     {loading ? (
-                      <><i className="fas fa-spinner fa-spin" /> Sending...</>
+                      <><i className="fas fa-spinner fa-spin" /> {t.sending}</>
                     ) : (
-                      <><i className="fas fa-paper-plane" /> Send Message</>
+                      <><i className="fas fa-paper-plane" /> {t.send}</>
                     )}
                   </button>
                 </div>
@@ -113,7 +110,7 @@ export default function Contact() {
               {ok && (
                 <div className="sucmsg" id="ctcOk">
                   <i className="fas fa-check-circle" />
-                  <p>Message sent! We&apos;ll reply within 2 hours.</p>
+                  <p>{t.success}</p>
                 </div>
               )}
             </div>

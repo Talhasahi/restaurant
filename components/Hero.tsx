@@ -1,7 +1,6 @@
 "use client";
 
 import { Fragment, useEffect, useRef, useState } from "react";
-import { HERO_STATS } from "@/lib/data";
 import { scrollToId } from "@/lib/scroll";
 import { useStore } from "@/context/StoreContext";
 
@@ -57,29 +56,27 @@ function StatNumber({ value }: { value: string }) {
 }
 
 export default function Hero() {
-  const { setVideoId } = useStore();
+  const { setVideoId, dict } = useStore();
+  const t = dict.hero;
 
   return (
     <section id="hero">
       <div className="hs hs1" />
       <div className="hs hs2" />
-      <div className="hbgtxt">FOOD</div>
+      <div className="hbgtxt">{t.bgText}</div>
       <div className="container">
         <div className="grid lg:grid-cols-2 gap-12 items-center" style={{ minHeight: "88vh" }}>
           <div>
             <div className="hbadge">
               <div className="hbi"><i className="fas fa-star" /></div>
-              <span>#1 Rated Fast Food Restaurant in New York</span>
+              <span>{t.badge}</span>
             </div>
             <h1 className="htitle">
-              Delicious <span className="hl">Fast Food</span>
+              {t.titleLead} <span className="hl">{t.titleHl}</span>
               <br />
-              for Every Moment
+              {t.titleTail}
             </h1>
-            <p className="hdesc">
-              Experience bold flavors crafted from premium ingredients. From crispy burgers to
-              gourmet pizzas - every bite is an adventure worth savoring.
-            </p>
+            <p className="hdesc">{t.desc}</p>
             <div className="flex flex-wrap gap-3 mb-2">
               <a
                 href="#menu"
@@ -90,7 +87,7 @@ export default function Hero() {
                 }}
               >
                 <i className="fas fa-utensils" />
-                Explore Menu
+                {t.exploreMenu}
               </a>
               <button
                 type="button"
@@ -98,17 +95,17 @@ export default function Hero() {
                 onClick={() => setVideoId("RXv_uIN6e-Y")}
               >
                 <div className="pico"><i className="fas fa-play" /></div>
-                <span>Watch Our Story</span>
+                <span>{t.watchStory}</span>
               </button>
             </div>
             <div className="hstats">
-              {HERO_STATS.map((s, i) => (
+              {t.stats.map((s, i) => (
                 <Fragment key={s.label}>
                   <div className="hstat">
                     <StatNumber value={s.num} />
                     <small>{s.label}</small>
                   </div>
-                  {i < HERO_STATS.length - 1 && <div className="sdiv" />}
+                  {i < t.stats.length - 1 && <div className="sdiv" />}
                 </Fragment>
               ))}
             </div>
@@ -122,22 +119,22 @@ export default function Hero() {
             <div className="fcard fc1">
               <div className="fcoi r"><i className="fas fa-fire" /></div>
               <div>
-                <span className="fcnum">Hot Deal</span>
-                <span className="fcsm">30% off today</span>
+                <span className="fcnum">{t.cardHotDeal}</span>
+                <span className="fcsm">{t.cardHotDealSub}</span>
               </div>
             </div>
             <div className="fcard fc2">
               <div className="fcoi y"><i className="fas fa-star" /></div>
               <div>
                 <span className="fcnum">4.9/5</span>
-                <span className="fcsm">2k+ reviews</span>
+                <span className="fcsm">{t.cardReviews}</span>
               </div>
             </div>
             <div className="fcard fc3">
               <div className="fcoi g"><i className="fas fa-clock" /></div>
               <div>
-                <span className="fcnum">20 min</span>
-                <span className="fcsm">Fast delivery</span>
+                <span className="fcnum">{t.cardFast}</span>
+                <span className="fcsm">{t.cardFastSub}</span>
               </div>
             </div>
           </div>

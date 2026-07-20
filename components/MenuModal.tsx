@@ -3,7 +3,8 @@
 import { useStore } from "@/context/StoreContext";
 
 export default function MenuModal() {
-  const { activeItem, closeItem } = useStore();
+  const { activeItem, closeItem, dict } = useStore();
+  const t = dict.menuModal;
 
   const item = activeItem;
   const full = item ? Math.round(item.rating) : 0;
@@ -18,7 +19,7 @@ export default function MenuModal() {
     >
       {item && (
         <div className="mpbox">
-          <button className="mpclose" aria-label="Close" onClick={closeItem}>
+          <button className="mpclose" aria-label={dict.common.close} onClick={closeItem}>
             <i className="fas fa-times" />
           </button>
           <div className="mpimg">
@@ -36,7 +37,7 @@ export default function MenuModal() {
                 <span key={"e" + i}>☆</span>
               ))}{" "}
               <span className="rev">
-                {item.rating} ({item.reviews} reviews)
+                {item.rating} ({item.reviews} {t.reviews})
               </span>
             </div>
             <div className="mpdesc">{item.desc}</div>
@@ -46,16 +47,16 @@ export default function MenuModal() {
             </div>
             <div className="mpmeta">
               <div className="mpm">
-                <div className="mpmv">{item.cal} kcal</div>
-                <div className="mpml">Calories</div>
+                <div className="mpmv">{item.cal} {t.kcal}</div>
+                <div className="mpml">{t.calories}</div>
               </div>
               <div className="mpm">
-                <div className="mpmv">{item.time} min</div>
-                <div className="mpml">Prep Time</div>
+                <div className="mpmv">{item.time} {t.min}</div>
+                <div className="mpml">{t.prepTime}</div>
               </div>
               <div className="mpm">
                 <div className="mpmv">{item.rating}/5</div>
-                <div className="mpml">Rating</div>
+                <div className="mpml">{t.rating}</div>
               </div>
             </div>
             <div className="mptags">

@@ -1,13 +1,14 @@
 import SectionHeader from "./SectionHeader";
-import { CHEFS } from "@/lib/data";
+import type { Dictionary } from "@/lib/i18n/dictionaries/en";
 
-export default function Chefs() {
+export default function Chefs({ dict }: { dict: Dictionary }) {
+  const t = dict.chefs;
   return (
     <section id="chefs">
       <div className="container">
-        <SectionHeader label="The Culinary Team" title={<>Meet Our Expert <span>Chefs</span></>} />
+        <SectionHeader label={t.label} title={<>{t.titleLead} <span>{t.titleHl}</span></>} />
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {CHEFS.map((c, i) => (
+          {t.items.map((c, i) => (
             <div key={c.name} data-aos="fade-up" data-aos-delay={i * 80}>
               <div className="chcard">
                 <div className="chimg">

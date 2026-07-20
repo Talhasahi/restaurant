@@ -1,19 +1,20 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { SEARCH_CATEGORIES, TRENDING_SEARCHES, type FilterKey } from "@/lib/data";
+import { type FilterKey } from "@/lib/data";
 import { useStore } from "@/context/StoreContext";
 
 export default function SearchOverlay() {
-  const { searchOpen, setSearchOpen, filterAndScroll } = useStore();
+  const { searchOpen, setSearchOpen, filterAndScroll, dict } = useStore();
+  const t = dict.search;
   const [term, setTerm] = useState("");
   const [activeCat, setActiveCat] = useState<FilterKey>("all");
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (searchOpen) {
-      const t = setTimeout(() => inputRef.current?.focus(), 220);
-      return () => clearTimeout(t);
+      const timer = setTimeout(() => inputRef.current?.focus(), 220);
+      return () => clearTimeout(timer);
     }
   }, [searchOpen]);
 
@@ -27,25 +28,25 @@ export default function SearchOverlay() {
     <div id="searchOv" className={searchOpen ? "open" : ""} onClick={(e) => {
       if (e.target === e.currentTarget) setSearchOpen(false);
     }}>
-      <button className="sovclose" aria-label="Close search" onClick={() => setSearchOpen(false)}>
+      <button className="sovclose" aria-label={dict.common.close} onClick={() => setSearchOpen(false)}>
         <i className="fas fa-times" />
       </button>
       <div className="sovbox">
-        <h4>What are you craving today?</h4>
+        <h4>{t.craving}</h4>
         <div className="sovinput">
           <input
             ref={inputRef}
             type="text"
-            placeholder="Search burgers, pizza, chicken..."
+            placeholder={t.placeholder}
             autoComplete="off"
             value={term}
             onChange={(e) => setTerm(e.target.value)}
           />
-          <button aria-label="Search"><i className="fas fa-search" /></button>
+          <button aria-label={dict.common.search}><i className="fas fa-search" /></button>
         </div>
 
         <div className="sovcats">
-          {SEARCH_CATEGORIES.map((c) => (
+          {t.categories.map((c) => (
             <div
               key={c.cat + c.label}
               className={`sovcat${activeCat === c.cat ? " active" : ""}`}
@@ -61,11 +62,11 @@ export default function SearchOverlay() {
         <div className="sovtrend">
           <p>
             <i className="fas fa-fire mr-1" style={{ color: "var(--secondary)" }} />
-            Trending Searches
+            {t.trendingTitle}
           </p>
-          {TRENDING_SEARCHES.map((t) => (
-            <span key={t} className="ttag" onClick={() => { setTerm(t); inputRef.current?.focus(); }}>
-              {t}
+          {t.trending.map((item) => (
+            <span key={item} className="ttag" onClick={() => { setTerm(item); inputRef.current?.focus(); }}>
+              {item}
             </span>
           ))}
         </div>

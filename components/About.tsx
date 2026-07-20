@@ -1,29 +1,18 @@
 "use client";
 
 import { scrollToId } from "@/lib/scroll";
+import { useStore } from "@/context/StoreContext";
 
-const FEATURES = [
-  {
-    cls: "r",
-    icon: "fa-leaf",
-    title: "100% Fresh Ingredients",
-    text: "We source locally and sustainably. Every ingredient is hand-picked daily for maximum freshness.",
-  },
-  {
-    cls: "y",
-    icon: "fa-award",
-    title: "Award-Winning Recipes",
-    text: "Our signature recipes have won national culinary awards 5 years in a row.",
-  },
-  {
-    cls: "g",
-    icon: "fa-shipping-fast",
-    title: "Lightning-Fast Delivery",
-    text: "Order online and get hot, fresh food at your door in under 25 minutes, guaranteed.",
-  },
+const FEATURE_META = [
+  { cls: "r", icon: "fa-leaf" },
+  { cls: "y", icon: "fa-award" },
+  { cls: "g", icon: "fa-shipping-fast" },
 ];
 
 export default function About() {
+  const { dict } = useStore();
+  const t = dict.about;
+
   return (
     <section id="about">
       <div className="container">
@@ -31,8 +20,8 @@ export default function About() {
           <div className="lg:col-span-5" data-aos="fade-right">
             <div className="astack">
               <div className="aexp">
-                <span className="anum">12+</span>
-                <small>Years of<br />Excellence</small>
+                <span className="anum">{t.yearsBadge}</span>
+                <small>{t.yearsLabel[0]}<br />{t.yearsLabel[1]}</small>
               </div>
               <div className="amain">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -45,23 +34,19 @@ export default function About() {
             </div>
           </div>
           <div className="lg:col-span-7" data-aos="fade-left">
-            <span className="slbl">Our Story</span>
+            <span className="slbl">{t.label}</span>
             <h2 className="stitle text-left">
-              We Invite You to Visit
+              {t.titleLead}
               <br />
-              Our <span>Food Restaurant</span>
+              <span>{t.titleHl}</span>
             </h2>
             <div className="sline lft" />
-            <p className="sdesc mb-6">
-              Founded in 2012, Cafe Delites began as a small corner joint with a big dream - to serve food
-              that brings people together. Today we&apos;re proud to serve thousands of happy
-              customers every week with the same passion that started it all.
-            </p>
+            <p className="sdesc mb-6">{t.desc}</p>
             <div className="mb-6">
-              {FEATURES.map((f) => (
+              {t.features.map((f, i) => (
                 <div className="fti" key={f.title}>
-                  <div className={`ftico ${f.cls}`}>
-                    <i className={`fas ${f.icon}`} />
+                  <div className={`ftico ${FEATURE_META[i].cls}`}>
+                    <i className={`fas ${FEATURE_META[i].icon}`} />
                   </div>
                   <div>
                     <h6>{f.title}</h6>
@@ -79,7 +64,7 @@ export default function About() {
               }}
             >
               <i className="fas fa-book-open" />
-              View Full Menu
+              {t.viewMenu}
             </a>
           </div>
         </div>

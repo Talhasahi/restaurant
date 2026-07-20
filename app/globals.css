@@ -239,8 +239,36 @@ img {
   background: rgba(var(--primary-rgb), 0.08);
   color: var(--primary);
 }
+.langsw {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: rgba(var(--primary-rgb), 0.08);
+  border-radius: 8px;
+  padding: 3px;
+  margin-right: 4px;
+}
+.langsw button {
+  border: none;
+  cursor: pointer;
+  background: none;
+  color: #666;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: 0.25s;
+}
+.langsw button:hover {
+  color: var(--primary);
+}
+.langsw button.active {
+  background: var(--primary);
+  color: #fff;
+}
 .nav-cta {
-  background: linear-gradient(135deg, var(--primary), #c01e12);
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
   color: #fff;
   border-radius: 8px;
   padding: 10px 20px;
@@ -2166,7 +2194,7 @@ footer {
   transition: 0.3s;
 }
 .sovinput button:hover {
-  background: #c01e12;
+  background: var(--primary-dark);
 }
 .sovcats {
   display: flex;

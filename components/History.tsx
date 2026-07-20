@@ -1,30 +1,31 @@
 import SectionHeader from "./SectionHeader";
-import { TIMELINE } from "@/lib/data";
+import type { Dictionary } from "@/lib/i18n/dictionaries/en";
 
-export default function History() {
+export default function History({ dict }: { dict: Dictionary }) {
+  const t = dict.history;
   return (
     <section id="history">
       <div className="container">
         <SectionHeader
-          label="Our Journey"
-          title={<>A History of <span>Restaurant</span></>}
-          desc="From humble beginnings to the city's most beloved restaurant - every chapter written with passion."
+          label={t.label}
+          title={<>{t.titleLead} <span>{t.titleHl}</span></>}
+          desc={t.desc}
         />
         <div className="timeline" data-aos="fade-up">
-          {TIMELINE.map((t) => (
-            <div className="tli" key={t.year + t.title}>
+          {t.timeline.map((item) => (
+            <div className="tli" key={item.year + item.title}>
               <div className="tl-left">
-                <div className="tlyear">{t.year}</div>
-                <h5>{t.title}</h5>
-                <p>{t.text}</p>
+                <div className="tlyear">{item.year}</div>
+                <h5>{item.title}</h5>
+                <p>{item.text}</p>
               </div>
               <div className="tl-center">
                 <div className="tldot" />
               </div>
               <div className="tl-right">
-                <div className="tlyear">{t.year}</div>
-                <h5>{t.title}</h5>
-                <p>{t.text}</p>
+                <div className="tlyear">{item.year}</div>
+                <h5>{item.title}</h5>
+                <p>{item.text}</p>
               </div>
             </div>
           ))}

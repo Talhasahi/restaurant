@@ -1,8 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { useStore } from "@/context/StoreContext";
 
 export default function Newsletter() {
+  const { dict } = useStore();
+  const t = dict.newsletter;
   const [email, setEmail] = useState("");
   const [done, setDone] = useState(false);
 
@@ -27,18 +30,18 @@ export default function Newsletter() {
       <div className="nlbg" />
       <div className="container">
         <div className="nlw text-center" data-aos="zoom-in">
-          <span className="slbl" style={{ color: "rgba(255,255,255,.7)" }}>Stay Connected</span>
+          <span className="slbl" style={{ color: "rgba(255,255,255,.7)" }}>{t.label}</span>
           <h2 className="mb-3" style={{ color: "#fff" }}>
-            Subscribe &amp; Get Exclusive <span style={{ color: "var(--secondary)" }}>Deals</span>
+            {t.titleLead} <span style={{ color: "var(--secondary)" }}>{t.titleHl}</span>
           </h2>
           <p className="mb-4" style={{ color: "rgba(255,255,255,.78)" }}>
-            Get 15% off your first order plus early access to new menu items
+            {t.desc}
           </p>
           <div className="nl-form-wrap">
             <input
               className="nlinput"
               type="email"
-              placeholder="Enter your email address..."
+              placeholder={t.placeholder}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && subscribe()}
@@ -48,11 +51,11 @@ export default function Newsletter() {
               onClick={subscribe}
               style={done ? { background: "#4ade80", color: "#222" } : undefined}
             >
-              {done ? "✓ Subscribed!" : (<><i className="fas fa-paper-plane mr-1" />Subscribe</>)}
+              {done ? t.subscribed : (<><i className="fas fa-paper-plane mr-1" />{t.subscribe}</>)}
             </button>
           </div>
           <p style={{ color: "rgba(255,255,255,.45)", fontSize: ".76rem", marginTop: 11 }}>
-            <i className="fas fa-lock mr-1" />No spam, unsubscribe anytime.
+            <i className="fas fa-lock mr-1" />{t.noSpam}
           </p>
         </div>
       </div>
