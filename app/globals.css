@@ -1525,7 +1525,9 @@ section {
 .fctrl:focus {
   border-color: var(--primary);
 }
-.fcard {
+/* Form card — renamed from `.fcard` to avoid colliding with the hero floating
+   cards (which are position:absolute; display:flex and were collapsing this). */
+.form-card {
   background: #fff;
   border-radius: 18px;
   padding: 32px;
@@ -2503,8 +2505,17 @@ footer {
     min-width: 56px;
     padding: 9px;
   }
-  .fcard {
+  .form-card {
     padding: 22px 18px;
+  }
+  /* Trim the heavy padding on the dark info panels for phones */
+  .res-info,
+  .ctdark {
+    padding: 26px 22px;
+  }
+  .res-info h4,
+  .ctdark h4 {
+    font-size: 1.2rem;
   }
 }
 @media (max-width: 480px) {

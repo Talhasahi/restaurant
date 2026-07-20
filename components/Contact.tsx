@@ -48,8 +48,8 @@ export default function Contact() {
           title={<>Contact <span>Us</span></>}
           desc="Have a question, feedback, or want to plan a special event? We'd love to hear from you."
         />
-        <div className="grid lg:grid-cols-3 gap-6">
-          <div data-aos="fade-right">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div className="lg:col-span-4" data-aos="fade-right">
             <div className="ctdark">
               <h4>Let&apos;s Talk</h4>
               <p className="ctsub">We typically respond within 2 hours during business hours.</p>
@@ -71,8 +71,8 @@ export default function Contact() {
             </div>
           </div>
 
-          <div className="lg:col-span-2" data-aos="fade-left">
-            <div className="fcard">
+          <div className="lg:col-span-8" data-aos="fade-left">
+            <div className="form-card">
               <form className="grid grid-cols-1 sm:grid-cols-2 gap-4" onSubmit={submit}>
                 <div>
                   <label className="flbl">Your Name *</label>

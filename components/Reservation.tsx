@@ -60,8 +60,8 @@ export default function Reservation() {
           title={<>Make a <span>Reservation</span></>}
           desc="Reserve your table for a memorable dining experience. We recommend booking 24 hours in advance for weekend evenings."
         />
-        <div className="grid lg:grid-cols-3 gap-6 items-start">
-          <div data-aos="fade-right">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div className="lg:col-span-4" data-aos="fade-right">
             <div className="res-info">
               <h4>Contact Info</h4>
               <p className="rsub">We&apos;re happy to help you plan the perfect dining experience.</p>
@@ -79,8 +79,8 @@ export default function Reservation() {
             </div>
           </div>
 
-          <div className="lg:col-span-2" data-aos="fade-left">
-            <div className="fcard">
+          <div className="lg:col-span-8" data-aos="fade-left">
+            <div className="form-card">
               <form className="grid grid-cols-1 sm:grid-cols-2 gap-4" onSubmit={submit}>
                 <div>
                   <label className="flbl">Full Name *</label>
