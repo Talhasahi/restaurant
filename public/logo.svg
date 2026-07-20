@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 84" width="340" height="84" role="img" aria-label="Cafe Delites logo">
   <defs>
     <linearGradient id="cd-mark" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#e8281a"/>
-      <stop offset="1" stop-color="#a5120a"/>
+      <stop offset="0" stop-color="#0d7d68"/>
+      <stop offset="1" stop-color="#0a5443"/>
     </linearGradient>
   </defs>
 
@@ -20,7 +20,7 @@
 
   <!-- Wordmark -->
   <text x="86" y="46" font-family="'Playfair Display', Georgia, serif" font-size="30" font-weight="800">
-    <tspan fill="#1a1a1a">Cafe </tspan><tspan fill="#e8281a">Delites</tspan>
+    <tspan fill="#1a1a1a">Cafe </tspan><tspan fill="#0d7d68">Delites</tspan>
   </text>
   <text x="88" y="65" font-family="'Poppins', Arial, sans-serif" font-size="10.5" letter-spacing="3.2" fill="#8a8a8a">
     CAFE &amp; RESTAURANT

@@ -10,9 +10,9 @@
        --primary-dark a slightly darker shade (used in gradients)
      Then swap the two color stops inside public/logo.svg and app/icon.svg.
      --------------------------------------------------------------------- */
-  --primary: #e8281a;
-  --primary-rgb: 232, 40, 26;
-  --primary-dark: #8b0000;
+  --primary: #0d7d68;
+  --primary-rgb: 13, 125, 104;
+  --primary-dark: #0a5443;
   --secondary: #f6a623;
   --dark: #1a1a1a;
   --green: #2d6a4f;
