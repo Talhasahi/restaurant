@@ -1691,6 +1691,7 @@ section {
   outline: none;
   font-family: var(--font-poppins), sans-serif;
   color: #333;
+  background: #fff; /* Tailwind Preflight resets inputs to transparent; original relied on browser default white */
 }
 .nlbtn {
   flex-shrink: 0;
