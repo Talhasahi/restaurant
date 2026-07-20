@@ -9,8 +9,8 @@ import BlogCard from "@/components/BlogCard";
 import { BLOG_POSTS } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Blog - Sarab Fast Food & Restaurant",
-  description: "Stories, recipes, and food-science reads from the Sarab kitchen.",
+  title: "Blog - Cafe Delites",
+  description: "Stories, recipes, and food-science reads from the Cafe Delites kitchen.",
 };
 
 export default function BlogPage() {

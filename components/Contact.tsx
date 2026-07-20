@@ -8,7 +8,7 @@ const SUBJECTS = ["General Inquiry", "Catering & Events", "Feedback", "Partnersh
 const INFO = [
   { icon: "fa-map-marker-alt", label: "Address", value: <>42 Flavor Street, Manhattan,<br />New York, NY 10001</> },
   { icon: "fa-phone-alt", label: "Phone", value: "+1 (800) 123-4567" },
-  { icon: "fa-envelope", label: "Email", value: "hello@sarabfood.com" },
+  { icon: "fa-envelope", label: "Email", value: "hello@cafedelites.com" },
   { icon: "fa-clock", label: "Working Hours", value: "Wed - Sun: 9 AM - 11 PM" },
 ];
 

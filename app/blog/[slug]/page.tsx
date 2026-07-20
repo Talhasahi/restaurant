@@ -21,9 +21,9 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const post = getPostBySlug(slug);
-  if (!post) return { title: "Post Not Found - Sarab" };
+  if (!post) return { title: "Post Not Found - Cafe Delites" };
   return {
-    title: `${post.title} - Sarab Blog`,
+    title: `${post.title} - Cafe Delites Blog`,
     description: post.excerpt,
   };
 }

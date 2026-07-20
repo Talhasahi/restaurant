@@ -86,7 +86,7 @@ export default function Hours() {
                   <i className="fas fa-envelope mr-2" style={{ color: "var(--secondary)" }} />
                   Email
                 </span>
-                <span className="hrstime" style={{ fontSize: ".8rem" }}>hello@sarabfood.com</span>
+                <span className="hrstime" style={{ fontSize: ".8rem" }}>hello@cafedelites.com</span>
               </div>
             </div>
           </div>

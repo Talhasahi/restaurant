@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 84" width="340" height="84" role="img" aria-label="Cafe Delites logo">
+  <defs>
+    <linearGradient id="cd-mark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e8281a"/>
+      <stop offset="1" stop-color="#a5120a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Mark -->
+  <g transform="translate(8 10)">
+    <rect x="0" y="0" width="64" height="64" rx="16" fill="url(#cd-mark)"/>
+    <g fill="none" stroke="#f6a623" stroke-width="3" stroke-linecap="round">
+      <path d="M27 12c-3 3 3 5 0 9"/>
+      <path d="M37 12c-3 3 3 5 0 9"/>
+    </g>
+    <ellipse cx="31" cy="49" rx="18" ry="3.4" fill="#ffffff"/>
+    <path d="M45 27a9 9 0 0 1 0 14" fill="none" stroke="#ffffff" stroke-width="4.5"/>
+    <path d="M15 25h32v8a16 16 0 0 1-32 0z" fill="#ffffff"/>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="86" y="46" font-family="'Playfair Display', Georgia, serif" font-size="30" font-weight="800">
+    <tspan fill="#1a1a1a">Cafe </tspan><tspan fill="#e8281a">Delites</tspan>
+  </text>
+  <text x="88" y="65" font-family="'Poppins', Arial, sans-serif" font-size="10.5" letter-spacing="3.2" fill="#8a8a8a">
+    CAFE &amp; RESTAURANT
+  </text>
+</svg>

@@ -25,7 +25,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-4">
             <div className="fnm">
-              Sar<span>ab</span>
+              Cafe <span>Delites</span>
             </div>
             <p className="fdesc">
               We bring the world&apos;s finest flavors together in a fast, friendly, and affordable
@@ -80,7 +80,7 @@ export default function Footer() {
             </div>
             <div className="fci">
               <div className="fciico"><i className="fas fa-envelope" /></div>
-              <div className="fciinfo"><strong>Email</strong>hello@sarabfood.com</div>
+              <div className="fciinfo"><strong>Email</strong>hello@cafedelites.com</div>
             </div>
             <div className="fci">
               <div className="fciico"><i className="fas fa-clock" /></div>
@@ -94,7 +94,7 @@ export default function Footer() {
         <div className="container">
           <div className="flex justify-between items-center flex-wrap gap-2">
             <p>
-              &copy; 2026 <span>Sarab Restaurant</span>. All Rights Reserved. Made with{" "}
+              &copy; 2026 <span>Cafe Delites</span>. All Rights Reserved. Made with{" "}
               <span><i className="fas fa-heart" /></span>
             </p>
             <div>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Cafe Delites">
+  <defs>
+    <linearGradient id="cd-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e8281a"/>
+      <stop offset="1" stop-color="#a5120a"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#cd-bg)"/>
+  <!-- steam -->
+  <g fill="none" stroke="#f6a623" stroke-width="3" stroke-linecap="round">
+    <path d="M27 12c-3 3 3 5 0 9"/>
+    <path d="M37 12c-3 3 3 5 0 9"/>
+  </g>
+  <!-- saucer -->
+  <ellipse cx="31" cy="49" rx="18" ry="3.4" fill="#ffffff"/>
+  <!-- cup handle -->
+  <path d="M45 27a9 9 0 0 1 0 14" fill="none" stroke="#ffffff" stroke-width="4.5"/>
+  <!-- cup body -->
+  <path d="M15 25h32v8a16 16 0 0 1-32 0z" fill="#ffffff"/>
+</svg>

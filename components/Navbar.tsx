@@ -58,13 +58,13 @@ export default function Navbar() {
         >
           <div className="blogo">
             <div className="bico">
-              <i className="fas fa-utensils" />
+              <i className="fas fa-mug-hot" />
             </div>
             <div>
               <div className="bname">
-                Sar<span>ab</span>
+                Cafe <span>Delites</span>
               </div>
-              <div className="bsub">Fast Food &amp; Restaurant</div>
+              <div className="bsub">Cafe &amp; Restaurant</div>
             </div>
           </div>
         </a>

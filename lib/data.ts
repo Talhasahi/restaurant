@@ -1,5 +1,5 @@
 // ============================================================
-// Central content/data for the Sarab site.
+// Central content/data for the Cafe Delites site.
 // Edit here to change menu items, chefs, testimonials, etc.
 // ============================================================
 
@@ -293,7 +293,7 @@ export const TIMELINE: TimelineItem[] = [
   {
     year: "2012",
     title: "Evolution of Restaurants",
-    text: "Sarab opens its first 20-seat diner on Flavor Street. Within 3 months, lines stretch around the block every evening as word of our food spreads.",
+    text: "Cafe Delites opens its first 20-seat diner on Flavor Street. Within 3 months, lines stretch around the block every evening as word of our food spreads.",
   },
   {
     year: "2015",
@@ -338,7 +338,7 @@ export const TESTIMONIALS: Testimonial[] = [
     img: "/img/testimonial/2.jpg",
     name: "Cameron Fox",
     role: "Food Blogger",
-    text: "Ordered delivery and the food arrived hot and fresh in 22 minutes. Portions are generous. Sarab has become my go-to comfort food spot without question.",
+    text: "Ordered delivery and the food arrived hot and fresh in 22 minutes. Portions are generous. Cafe Delites has become my go-to comfort food spot without question.",
   },
   {
     img: "/img/testimonial/3.jpg",
@@ -371,7 +371,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         paragraphs: [
           "For decades the words \"fast\" and \"healthy\" felt like opposites. Speed meant deep fryers, heavy sauces, and portions built for indulgence rather than nourishment. But the way we cook — and the way guests eat — has shifted, and a new generation of kitchens is proving the trade-off was never as fixed as we thought.",
-          "At Sarab we started from a simple question: what if the meal that arrives in ten minutes could be the one you feel good about an hour later? The answer turned out to be less about cutting things out and more about building every dish on a better foundation.",
+          "At Cafe Delites we started from a simple question: what if the meal that arrives in ten minutes could be the one you feel good about an hour later? The answer turned out to be less about cutting things out and more about building every dish on a better foundation.",
         ],
       },
       {
@@ -465,7 +465,7 @@ export function getPostBySlug(slug: string): BlogPost | undefined {
 
 export const CONTACT_INFO = {
   phone: "+1 (800) 123-4567",
-  email: "hello@sarabfood.com",
+  email: "hello@cafedelites.com",
   address: "42 Flavor Street, NY",
   addressFull: "42 Flavor Street, Manhattan, New York, NY 10001",
   hours: "Wed - Sun: 9 AM - 11 PM",

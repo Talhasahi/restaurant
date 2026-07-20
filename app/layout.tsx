@@ -25,9 +25,9 @@ const dancing = Dancing_Script({
 });
 
 export const metadata: Metadata = {
-  title: "Sarab - Fast Food & Restaurant",
-  description: "Sarab - Fast Food & Restaurant. Experience bold flavors crafted from premium ingredients.",
-  authors: [{ name: "Sarab" }],
+  title: "Cafe Delites - Cafe & Restaurant",
+  description: "Cafe Delites - Cafe & Restaurant. Experience bold flavors crafted from premium ingredients.",
+  authors: [{ name: "Cafe Delites" }],
 };
 
 export default function RootLayout({

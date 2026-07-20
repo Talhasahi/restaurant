@@ -53,7 +53,7 @@ export default function About() {
             </h2>
             <div className="sline lft" />
             <p className="sdesc mb-6">
-              Founded in 2012, Sarab began as a small corner joint with a big dream - to serve food
+              Founded in 2012, Cafe Delites began as a small corner joint with a big dream - to serve food
               that brings people together. Today we&apos;re proud to serve thousands of happy
               customers every week with the same passion that started it all.
             </p>
