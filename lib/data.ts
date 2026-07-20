@@ -57,7 +57,13 @@ export interface Testimonial {
   text: string;
 }
 
+export interface BlogSection {
+  heading?: string;
+  paragraphs: string[];
+}
+
 export interface BlogPost {
+  slug: string;
   img: string;
   day: string;
   month: string;
@@ -65,6 +71,9 @@ export interface BlogPost {
   title: string;
   author: string;
   comments: string;
+  readTime: string;
+  excerpt: string;
+  content: BlogSection[];
 }
 
 export interface TimelineItem {
@@ -347,6 +356,7 @@ export const TESTIMONIALS: Testimonial[] = [
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "healthy-fast-food-myth-or-reality",
     img: "/img/blog/1.jpg",
     day: "14",
     month: "Mar",
@@ -354,8 +364,34 @@ export const BLOG_POSTS: BlogPost[] = [
     title: "Healthy Fast Food: A Myth or Beautiful Reality",
     author: "James Writer",
     comments: "24 Comments",
+    readTime: "6 min read",
+    excerpt:
+      "Fast food and \"healthy\" rarely share a sentence — but that's changing fast. Here's how a modern kitchen can serve speed and nutrition on the same plate.",
+    content: [
+      {
+        paragraphs: [
+          "For decades the words \"fast\" and \"healthy\" felt like opposites. Speed meant deep fryers, heavy sauces, and portions built for indulgence rather than nourishment. But the way we cook — and the way guests eat — has shifted, and a new generation of kitchens is proving the trade-off was never as fixed as we thought.",
+          "At Sarab we started from a simple question: what if the meal that arrives in ten minutes could be the one you feel good about an hour later? The answer turned out to be less about cutting things out and more about building every dish on a better foundation.",
+        ],
+      },
+      {
+        heading: "It Starts With the Ingredients",
+        paragraphs: [
+          "A burger is only as good as what goes into it. We grill over an open flame instead of drowning everything in oil, we bake our buns fresh each morning, and we lean on herbs and citrus to carry flavour that would otherwise come from salt and sugar.",
+          "Swapping a single fried side for a charred-vegetable one, or a sugary soda for a house-made iced tea, changes the whole balance of a meal without asking anyone to give up the food they came for.",
+        ],
+      },
+      {
+        heading: "Balance, Not Restriction",
+        paragraphs: [
+          "Healthy fast food isn't about a menu of sad salads. It's about giving guests real choices — lighter portions when they want them, plant-forward plates that don't feel like a compromise, and full-flavour classics made with cleaner ingredients.",
+          "So is healthy fast food a myth? Not anymore. It's a beautiful, delicious reality — and it tastes a lot better than the reputation fast food spent years earning.",
+        ],
+      },
+    ],
   },
   {
+    slug: "is-fast-food-getting-healthier",
     img: "/img/blog/2.jpg",
     day: "28",
     month: "Feb",
@@ -363,8 +399,32 @@ export const BLOG_POSTS: BlogPost[] = [
     title: "Is Fast Food Getting Healthier? Here's What We Found",
     author: "Sarah Grain",
     comments: "18 Comments",
+    readTime: "5 min read",
+    excerpt:
+      "We dug into the menus, the sourcing, and the science behind today's quick meals. The short version: the fast-food plate has quietly transformed.",
+    content: [
+      {
+        paragraphs: [
+          "We spent a season looking closely at how quick-service kitchens actually operate — from where they source produce to how they cook it — and the picture is far more encouraging than the headlines suggest. Fast food is changing, and the change is structural, not cosmetic.",
+        ],
+      },
+      {
+        heading: "Cleaner Oils and Smarter Cooking",
+        paragraphs: [
+          "The biggest shift happens out of sight. Kitchens are moving away from partially hydrogenated fats, air-frying where they once deep-fried, and grilling proteins to render fat instead of trapping it. The result is food that carries the same crunch and char with a fraction of the heaviness.",
+        ],
+      },
+      {
+        heading: "Transparency Is the New Normal",
+        paragraphs: [
+          "Guests now expect to know what's on their plate. Calorie counts, allergen labels, and honest ingredient lists have moved from fine print to front-and-centre — and that pressure has pushed the whole industry to reformulate quietly in the background.",
+          "The verdict from our research is clear: fast food is getting healthier, and the kitchens leading that change are the ones treating nutrition as a feature, not an afterthought.",
+        ],
+      },
+    ],
   },
   {
+    slug: "hot-chickpea-flake-crackin-recipe",
     img: "/img/blog/3.jpg",
     day: "05",
     month: "Jan",
@@ -372,8 +432,36 @@ export const BLOG_POSTS: BlogPost[] = [
     title: "Innovative Hot Chickpeas Flake Crackin' Recipe at Home",
     author: "Chef Marcus",
     comments: "32 Comments",
+    readTime: "8 min read",
+    excerpt:
+      "Crunchy, spicy, and dangerously snackable — Chef Marcus shares the chickpea flake recipe that keeps disappearing from our pass.",
+    content: [
+      {
+        paragraphs: [
+          "Every kitchen has that one snack the staff can't stop stealing off the pass. For us it's these hot chickpea flakes — crisp, blistered, and coated in a spice blend that hits sweet, smoky, and hot all at once. The best part is you can make them at home with a single tray and a hot oven.",
+        ],
+      },
+      {
+        heading: "What You'll Need",
+        paragraphs: [
+          "Two cans of chickpeas (drained and patted very dry), three tablespoons of olive oil, a teaspoon each of smoked paprika and cumin, half a teaspoon of chilli flakes, a pinch of sugar, and flaky salt to finish. Drying the chickpeas thoroughly is the single most important step — moisture is the enemy of crunch.",
+        ],
+      },
+      {
+        heading: "The Method",
+        paragraphs: [
+          "Toss the dried chickpeas in the oil and roast at 200°C for 25 to 30 minutes, shaking the tray halfway, until they rattle and turn deep golden. The moment they leave the oven, tumble them with the spice mix so it clings to the hot oil.",
+          "Finish with flaky salt and eat them warm, while they still crackle. Scatter them over a salad, spoon them onto hummus, or just eat them straight from the bowl — we won't judge, because that's exactly what we do.",
+        ],
+      },
+    ],
   },
 ];
+
+// Look up a single post by its URL slug (used by the /blog/[slug] route).
+export function getPostBySlug(slug: string): BlogPost | undefined {
+  return BLOG_POSTS.find((p) => p.slug === slug);
+}
 
 export const CONTACT_INFO = {
   phone: "+1 (800) 123-4567",

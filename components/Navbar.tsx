@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { NAV_LINKS } from "@/lib/data";
 import { scrollToId } from "@/lib/scroll";
 import { useStore } from "@/context/StoreContext";
@@ -9,6 +10,9 @@ const SECTION_IDS = ["hero", "about", "menu", "chefs", "reservation", "testimoni
 
 export default function Navbar() {
   const { setSearchOpen, filterAndScroll } = useStore();
+  const pathname = usePathname();
+  const router = useRouter();
+  const onHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("hero");
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -36,6 +40,11 @@ export default function Navbar() {
   const handleNav = (e: React.MouseEvent, href: string) => {
     e.preventDefault();
     setMobileOpen(false);
+    // Off the homepage the section ids don't exist, so route home to the hash.
+    if (!onHome) {
+      router.push(`/${href}`);
+      return;
+    }
     setTimeout(() => scrollToId(href), 50);
   };
 
@@ -93,6 +102,10 @@ export default function Navbar() {
               onClick={(e) => {
                 e.preventDefault();
                 setMobileOpen(false);
+                if (!onHome) {
+                  router.push("/#menu");
+                  return;
+                }
                 filterAndScroll("all");
               }}
             >

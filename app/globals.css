@@ -1654,6 +1654,123 @@ section {
 .blmore:hover i {
   transform: translateX(5px);
 }
+.blexcerpt {
+  color: #777;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  margin-bottom: 13px;
+}
+
+/* ===================== BLOG PAGE (banner + article) ===================== */
+.pagehero {
+  background: var(--dark);
+  background-image: radial-gradient(circle at 20% 20%, rgba(232, 40, 26, 0.35), transparent 55%),
+    radial-gradient(circle at 85% 30%, rgba(246, 166, 35, 0.25), transparent 55%);
+  color: #fff;
+  text-align: center;
+  padding: 70px 0;
+}
+.pagehero .slbl {
+  color: var(--secondary);
+}
+.pagehero-title {
+  font-size: clamp(2.1rem, 5vw, 3.2rem);
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.15;
+  margin-bottom: 14px;
+}
+.pagehero-title span {
+  color: var(--primary);
+}
+.crumbs {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+  color: #cbcbcb;
+}
+.crumbs a {
+  color: #fff;
+}
+.crumbs a:hover {
+  color: var(--secondary);
+}
+.crumbs i {
+  font-size: 0.6rem;
+  color: var(--primary);
+}
+
+/* Single post banner */
+.posthero {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  text-align: left;
+  padding: 96px 0;
+}
+.posthero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(15, 15, 15, 0.9) 30%, rgba(15, 15, 15, 0.55));
+  z-index: 1;
+}
+.posthero-tag {
+  color: var(--secondary);
+  margin-bottom: 10px;
+}
+.posthero-title {
+  max-width: 820px;
+  margin-bottom: 18px;
+}
+.postmeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-size: 0.85rem;
+  color: #ddd;
+}
+.postmeta i {
+  color: var(--primary);
+  margin-right: 6px;
+}
+
+/* Article body */
+.postwrap {
+  background: #fff;
+}
+.postbody {
+  max-width: 760px;
+  margin: 0 auto;
+}
+.postbody p {
+  color: #555;
+  font-size: 1rem;
+  line-height: 1.9;
+  margin-bottom: 20px;
+}
+.posth2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin: 34px 0 14px;
+}
+.postback {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  font-weight: 600;
+  color: var(--primary);
+}
+.postback i {
+  transition: 0.3s;
+}
+.postback:hover {
+  color: var(--dark);
+}
+.postback:hover i {
+  transform: translateX(-5px);
+}
 
 /* ===================== NEWSLETTER ===================== */
 #newsletter {
