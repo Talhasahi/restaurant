@@ -3,7 +3,16 @@
 
 /* ===================== DESIGN TOKENS ===================== */
 :root {
+  /* ---------------------------------------------------------------------
+     THEME COLOR — to re-theme the whole site, edit these THREE lines only:
+       --primary      the brand color (hex)
+       --primary-rgb  the SAME color as "R, G, B" (used by shadows/tints/glows)
+       --primary-dark a slightly darker shade (used in gradients)
+     Then swap the two color stops inside public/logo.svg and app/icon.svg.
+     --------------------------------------------------------------------- */
   --primary: #e8281a;
+  --primary-rgb: 232, 40, 26;
+  --primary-dark: #8b0000;
   --secondary: #f6a623;
   --dark: #1a1a1a;
   --green: #2d6a4f;
@@ -165,7 +174,7 @@ img {
   justify-content: center;
   font-size: 1.3rem;
   color: #fff;
-  box-shadow: 0 4px 15px rgba(232, 40, 26, 0.35);
+  box-shadow: 0 4px 15px rgba(var(--primary-rgb), 0.35);
 }
 .bname {
   font-family: var(--font-playfair), serif;
@@ -227,7 +236,7 @@ img {
   transition: 0.3s;
 }
 #navSearchBtn:hover {
-  background: rgba(232, 40, 26, 0.08);
+  background: rgba(var(--primary-rgb), 0.08);
   color: var(--primary);
 }
 .nav-cta {
@@ -237,7 +246,7 @@ img {
   padding: 10px 20px;
   font-size: 0.84rem;
   font-weight: 600;
-  box-shadow: 0 4px 15px rgba(232, 40, 26, 0.3);
+  box-shadow: 0 4px 15px rgba(var(--primary-rgb), 0.3);
   margin-left: 6px;
   display: inline-flex;
   align-items: center;
@@ -247,7 +256,7 @@ img {
 }
 .nav-cta:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 22px rgba(232, 40, 26, 0.4);
+  box-shadow: 0 8px 22px rgba(var(--primary-rgb), 0.4);
   color: #fff;
 }
 .nav-toggler {
@@ -325,7 +334,7 @@ section {
   padding: 14px 32px;
   font-weight: 600;
   font-size: 0.93rem;
-  box-shadow: 0 8px 24px rgba(232, 40, 26, 0.35);
+  box-shadow: 0 8px 24px rgba(var(--primary-rgb), 0.35);
   transition: 0.3s;
   display: inline-flex;
   align-items: center;
@@ -335,7 +344,7 @@ section {
 }
 .btn-red:hover {
   transform: translateY(-3px);
-  box-shadow: 0 14px 34px rgba(232, 40, 26, 0.45);
+  box-shadow: 0 14px 34px rgba(var(--primary-rgb), 0.45);
   color: #fff;
 }
 
@@ -367,7 +376,7 @@ section {
 .hs1 {
   width: 480px;
   height: 480px;
-  background: radial-gradient(circle, rgba(232, 40, 26, 0.07), transparent 70%);
+  background: radial-gradient(circle, rgba(var(--primary-rgb), 0.07), transparent 70%);
   top: -90px;
   right: -80px;
   animation: fsh 8s ease-in-out infinite;
@@ -433,7 +442,7 @@ section {
   left: 0;
   right: 0;
   height: 7px;
-  background: rgba(232, 40, 26, 0.14);
+  background: rgba(var(--primary-rgb), 0.14);
   border-radius: 4px;
   z-index: -1;
 }
@@ -517,7 +526,7 @@ section {
   justify-content: center;
   margin: 0 auto;
   position: relative;
-  box-shadow: 0 28px 76px rgba(232, 40, 26, 0.14);
+  box-shadow: 0 28px 76px rgba(var(--primary-rgb), 0.14);
 }
 .hcircle img {
   width: 90%;
@@ -569,7 +578,7 @@ section {
   font-size: 0.95rem;
 }
 .fcoi.r {
-  background: rgba(232, 40, 26, 0.11);
+  background: rgba(var(--primary-rgb), 0.11);
   color: var(--primary);
 }
 .fcoi.y {
@@ -642,7 +651,7 @@ section {
 .catcard:hover,
 .catcard.active {
   transform: translateY(-7px);
-  box-shadow: 0 14px 38px rgba(232, 40, 26, 0.14);
+  box-shadow: 0 14px 38px rgba(var(--primary-rgb), 0.14);
   border-color: var(--primary);
 }
 .catimg {
@@ -711,7 +720,7 @@ section {
   border-radius: 14px;
   padding: 18px 22px;
   text-align: center;
-  box-shadow: 0 10px 28px rgba(232, 40, 26, 0.4);
+  box-shadow: 0 10px 28px rgba(var(--primary-rgb), 0.4);
 }
 .aexp .anum {
   font-family: var(--font-playfair), serif;
@@ -742,7 +751,7 @@ section {
   transition: 0.3s;
 }
 .ftico.r {
-  background: rgba(232, 40, 26, 0.1);
+  background: rgba(var(--primary-rgb), 0.1);
   color: var(--primary);
 }
 .ftico.y {
@@ -792,7 +801,7 @@ section {
   background: var(--primary);
   border-color: var(--primary);
   color: #fff;
-  box-shadow: 0 5px 18px rgba(232, 40, 26, 0.24);
+  box-shadow: 0 5px 18px rgba(var(--primary-rgb), 0.24);
 }
 .mwrap {
   transition: 0.35s;
@@ -930,7 +939,7 @@ section {
   justify-content: center;
   cursor: pointer;
   transition: 0.3s;
-  box-shadow: 0 4px 11px rgba(232, 40, 26, 0.28);
+  box-shadow: 0 4px 11px rgba(var(--primary-rgb), 0.28);
 }
 .madd:hover {
   transform: scale(1.15) rotate(90deg);
@@ -1052,7 +1061,7 @@ section {
   align-items: center;
   justify-content: center;
   text-align: center;
-  box-shadow: 0 8px 24px rgba(232, 40, 26, 0.5);
+  box-shadow: 0 8px 24px rgba(var(--primary-rgb), 0.5);
   animation: plsbdg 2.5s ease-in-out infinite;
 }
 @keyframes plsbdg {
@@ -1062,7 +1071,7 @@ section {
   }
   50% {
     transform: scale(1.06);
-    box-shadow: 0 12px 34px rgba(232, 40, 26, 0.7);
+    box-shadow: 0 12px 34px rgba(var(--primary-rgb), 0.7);
   }
 }
 .sppbdg .old {
@@ -1175,7 +1184,7 @@ section {
   border-radius: 50%;
   background: var(--primary);
   border: 4px solid #fff;
-  box-shadow: 0 0 0 3px rgba(232, 40, 26, 0.3);
+  box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.3);
   flex-shrink: 0;
 }
 .tlyear {
@@ -1361,7 +1370,7 @@ section {
   border-radius: 18px;
   padding: 28px;
   text-align: center;
-  box-shadow: 0 18px 48px rgba(232, 40, 26, 0.4);
+  box-shadow: 0 18px 48px rgba(var(--primary-rgb), 0.4);
 }
 .hrscta h4 {
   color: #fff;
@@ -1411,7 +1420,7 @@ section {
   top: 18px;
   right: 22px;
   font-size: 4.5rem;
-  color: rgba(232, 40, 26, 0.07);
+  color: rgba(var(--primary-rgb), 0.07);
   font-family: var(--font-playfair), serif;
   line-height: 1;
 }
@@ -1483,7 +1492,7 @@ section {
   width: 46px;
   height: 46px;
   border-radius: 11px;
-  background: rgba(232, 40, 26, 0.2);
+  background: rgba(var(--primary-rgb), 0.2);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1664,7 +1673,7 @@ section {
 /* ===================== BLOG PAGE (banner + article) ===================== */
 .pagehero {
   background: var(--dark);
-  background-image: radial-gradient(circle at 20% 20%, rgba(232, 40, 26, 0.35), transparent 55%),
+  background-image: radial-gradient(circle at 20% 20%, rgba(var(--primary-rgb), 0.35), transparent 55%),
     radial-gradient(circle at 85% 30%, rgba(246, 166, 35, 0.25), transparent 55%);
   color: #fff;
   text-align: center;
@@ -1774,7 +1783,7 @@ section {
 
 /* ===================== NEWSLETTER ===================== */
 #newsletter {
-  background: linear-gradient(135deg, var(--primary), #8b0000);
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
   position: relative;
   overflow: hidden;
   padding: 80px 0;
@@ -1871,7 +1880,7 @@ section {
   width: 40px;
   height: 40px;
   border-radius: 9px;
-  background: rgba(232, 40, 26, 0.18);
+  background: rgba(var(--primary-rgb), 0.18);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1999,7 +2008,7 @@ footer {
   width: 34px;
   height: 34px;
   border-radius: 7px;
-  background: rgba(232, 40, 26, 0.14);
+  background: rgba(var(--primary-rgb), 0.14);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2056,7 +2065,7 @@ footer {
   align-items: center;
   justify-content: center;
   font-size: 0.95rem;
-  box-shadow: 0 6px 18px rgba(232, 40, 26, 0.38);
+  box-shadow: 0 6px 18px rgba(var(--primary-rgb), 0.38);
   opacity: 0;
   transform: translateY(18px);
   transition: 0.4s;
@@ -2430,7 +2439,7 @@ footer {
 }
 .mpaddcart:hover {
   transform: translateY(-3px);
-  box-shadow: 0 10px 28px rgba(232, 40, 26, 0.38);
+  box-shadow: 0 10px 28px rgba(var(--primary-rgb), 0.38);
 }
 
 /* ===================== GALLERY POPUP ===================== */
